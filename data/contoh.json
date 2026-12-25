@@ -1,0 +1,22 @@
+{
+  "foto": [
+    { "id": "c1", "tanggal": "2026-12-23", "src": "/contoh/2.svg", "kelas": "Umum", "caption": "Contoh foto rapat", "pengunggah": "Contoh" },
+    { "id": "c2", "tanggal": "2027-01-04", "src": "/contoh/3.svg", "kelas": "Umum", "caption": "Contoh foto pertama sampai", "pengunggah": "Contoh" },
+    { "id": "c3", "tanggal": "2027-01-06", "src": "/contoh/2.svg", "kelas": "Kelas 3", "caption": "Contoh foto hari pertama", "pengunggah": "Contoh" },
+    { "id": "c4", "tanggal": "2027-01-06", "src": "/contoh/1.svg", "kelas": "Kelas 1", "caption": "Contoh foto di halaman", "pengunggah": "Contoh" },
+    { "id": "c5", "tanggal": "2027-01-23", "src": "/contoh/1.svg", "kelas": "Umum", "caption": "Contoh foto lomba", "pengunggah": "Contoh" },
+    { "id": "c6", "tanggal": "2027-07-10", "src": "/contoh/3.svg", "kelas": "Umum", "caption": "Contoh foto pascaaksi", "pengunggah": "Contoh" }
+  ],
+  "video": [],
+  "surat": [
+    { "id": "s1", "fase": "praaksi", "dari": "Contoh", "untuk": "Semua", "isi": "Ini contoh surat praaksi. Nanti isinya diambil dari tab Surat." },
+    { "id": "s2", "fase": "aksi", "dari": "Contoh", "untuk": "Semua", "isi": "Ini contoh surat saat aksi. Satu baris di Sheet jadi satu amplop di toples." },
+    { "id": "s3", "fase": "aksi", "dari": "Contoh", "untuk": "Kelas 5", "isi": "Ini contoh surat kedua, supaya tombol ambil surat lain bisa dicoba." },
+    { "id": "s4", "fase": "pascaaksi", "dari": "Contoh", "untuk": "Semua", "isi": "Ini contoh surat pascaaksi." }
+  ],
+  "cerita": [
+    { "id": "t1", "tanggal": "2026-12-23", "judul": "Contoh cerita praaksi", "penulis": "Contoh", "kelas": "Umum", "isi": "Halaman ini diisi dari tab Cerita. Cerita dengan tanggal sebelum 1 Januari 2027 masuk ke fase praaksi." },
+    { "id": "t2", "tanggal": "2027-01-06", "judul": "Contoh cerita hari pertama", "penulis": "Contoh", "kelas": "Kelas 3", "isi": "Cerita ini muncul di buku, di kalender tanggal 6, dan di mainan kelas 3." },
+    { "id": "t3", "tanggal": "2027-01-23", "judul": "Contoh cerita Fesrak", "penulis": "Contoh", "kelas": "Umum", "isi": "Cerita kedua, supaya halaman buku bisa dibalik." }
+  ]
+}
