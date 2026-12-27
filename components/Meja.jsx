@@ -1,10 +1,11 @@
 'use client';
 
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { FASE, URUTAN, faseDari } from '../lib/fase';
+import { FASE, KELAS, URUTAN, faseDari } from '../lib/fase';
 import Kalender from './Kalender';
 import { Buku, DindingFoto, Komputer, Rak, Toples } from './Benda';
 import Kucing from './Kucing';
+import Radio from './Radio';
 import Tali from './Tali';
 import './hidup.css';
 
@@ -17,6 +18,8 @@ const BENDA = [
   ['buku', 'Buku', 950, 372, 248, 216],
   ['toples', 'Toples surat', 1226, 440, 176, 202],
 ];
+// Titik tengah tiap mainan di rak, urut kelas 1 sampai 6
+const MAINAN = [531, 615, 694, 778, 861, 943];
 const KASET = { praaksi: 478, aksi: 658, pascaaksi: 838 };
 const posisi = (x, y, w, h) => ({ left: `${x / 14.4}%`, top: `${y / 9}%`, width: `${w / 14.4}%`, height: `${h / 9}%` });
 
@@ -30,6 +33,7 @@ export default function Meja({ data, faseAwal }) {
   const [gagal, setGagal] = useState(false);
   const [buka, setBuka] = useState(null);
   const [kedip, setKedip] = useState(false);
+  const [kelas, setKelas] = useState(null); // mainan yang ditekan
   const [saklar, setSaklar] = useState(null); // null = ikut fase: siang padam, selain itu menyala
   const [sorot, setSorot] = useState(null);
   const [goyang, setGoyang] = useState(0);
@@ -75,32 +79,38 @@ export default function Meja({ data, faseAwal }) {
     const g = e.target.closest?.('.lukisan .gantung, .lukisan [class^="g-"]');
     if (!g) return null;
     if (g.dataset.fase) return ['kaset', g.dataset.fase];
+    if (g.dataset.kelas) return ['rak', g.dataset.kelas];
     return [g.classList.contains('gantung') ? 'foto' : g.getAttribute('class').slice(2)];
   };
+  const bukaBenda = (id, kelas = null) => { setKelas(kelas); setBuka(id); };
   const tekan = (e) => {
     const [id, f] = benda(e) || [];
-    if (id === 'kaset') gantiKaset(f); else if (id === 'lampu') setGoyang((n) => n + 1); else if (id) setBuka(id);
+    if (id === 'kaset') gantiKaset(f); else if (id === 'lampu') setGoyang((n) => n + 1); else if (id && id !== 'radio') bukaBenda(id, f);
   };
-  const label = (id, nama) => (id !== 'rak' ? nama : fase === 'praaksi' ? 'Rak arsip' : 'Mainan 6 kelas');
+  const label = (id, nama) => (id === 'rak' ? 'Rak arsip' : nama);
 
   return (
     <main className="ruang" ref={ruang}>
       <h1 className="sembunyi">Kenangan Pingit, fase {FASE[fase].nama}</h1>
       <div className={`panggung ${fase} ${lampu ? 'terang' : 'padam'}`} data-sorot={sorot} onClick={tekan}
-        onPointerOver={(e) => { if (e.pointerType === 'mouse') setSorot(benda(e)?.[0] ?? null); }} onPointerLeave={() => setSorot(null)}>
+        onPointerOver={(e) => { if (e.pointerType === 'mouse') { const b = benda(e); setSorot(b ? (b[0] === 'rak' && b[1]) || b[0] : null); } }} onPointerLeave={() => setSorot(null)}>
         {gambar[fase]
           ? <Lukisan svg={gambar[fase]} />
           : <p className="tunggu">{gagal ? 'Gambar meja gagal dimuat. Muat ulang halaman ini.' : 'Menyiapkan meja...'}</p>}
         <div className="layar-tv" aria-hidden="true" />
         <button type="button" className="benda b-lampu" style={posisi(192, 456, 54, 92)} aria-pressed={lampu} aria-label="Lampu meja" onClick={() => setSaklar(!lampu)}><span>Tarik</span></button>
-        {BENDA.map(([id, nama, ...p]) => (
-          <button key={id} type="button" className={`benda b-${id}`} style={posisi(...p)} onClick={() => setBuka(id)}><span>{label(id, nama)}</span></button>
+        {fase !== 'praaksi' && KELAS.map((k, i) => (
+          <button key={k.nama} type="button" className={`benda b-mainan ${sorot === k.nama ? 'nyala' : ''}`} style={posisi(MAINAN[i] - 41, 158, 82, 86)} onClick={() => bukaBenda('rak', k.nama)}><span>{k.nama}</span></button>
+        ))}
+        {BENDA.filter(([id]) => id !== 'rak' || fase === 'praaksi').map(([id, nama, ...p]) => (
+          <button key={id} type="button" className={`benda b-${id}`} style={posisi(...p)} onClick={() => bukaBenda(id)}><span>{label(id, nama)}</span></button>
         ))}
         {URUTAN.map((f) => (
           <button key={f} type="button" className="benda kaset" style={posisi(KASET[f] - 10, 772, 172, 78)} aria-pressed={f === fase} aria-label={`Putar kaset ${FASE[f].nama}`} onClick={() => gantiKaset(f)} />
         ))}
         <Tali nyala={lampu} goyang={goyang} onTarik={() => setSaklar(!lampu)} />
         <Kucing />
+        <Radio musik={data.musik} />
         {kedip && <div className="kedip" aria-hidden="true" />}
       </div>
 
@@ -111,7 +121,7 @@ export default function Meja({ data, faseAwal }) {
             {buka === 'kalender' && <Kalender fase={fase} isi={isi} />}
             {buka === 'foto' && <DindingFoto foto={isi.foto} />}
             {buka === 'komputer' && <Komputer video={isi.video} />}
-            {buka === 'rak' && <Rak fase={fase} isi={isi} />}
+            {buka === 'rak' && <Rak fase={fase} isi={isi} awal={kelas} />}
             {buka === 'buku' && <Buku cerita={isi.cerita} judul={fase === 'praaksi' ? 'Catatan Rapat' : 'Antologi Pingit'} />}
             {buka === 'toples' && <Toples surat={isi.surat} />}
           </div>

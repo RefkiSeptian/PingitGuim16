@@ -80,15 +80,15 @@ export function Komputer({ video }) {
   );
 }
 
-export function Rak({ fase, isi }) {
-  const [k, setK] = useState(null);
+export function Rak({ fase, isi, awal }) {
+  const [k, setK] = useState(KELAS.find((x) => x.nama === awal) ?? null);
   if (fase === 'praaksi') {
     return <><h2>Rak arsip</h2><p>Semua yang terjadi sebelum berangkat.</p><Kumpulan {...isi} kosong="Belum ada arsip praaksi." /></>;
   }
   if (!k) {
     return (
       <>
-        <h2>Pilih mainan kelasnya</h2>
+        <h2>Pilih kelasnya</h2>
         <div className="mainan">{KELAS.map((x) => <button key={x.nama} type="button" onClick={() => setK(x)}><b>{x.nama}</b><span>{x.mainan}</span></button>)}</div>
       </>
     );
@@ -96,7 +96,7 @@ export function Rak({ fase, isi }) {
   const milik = (l) => l.filter((x) => x.kelas === k.nama);
   return (
     <>
-      <button type="button" className="kembali" onClick={() => setK(null)}>Kembali ke rak</button>
+      <button type="button" className="kembali" onClick={() => setK(null)}>Kelas lain</button>
       <h2>{k.nama}</h2>
       <p className="agenda">Pengajar {k.pengajar}, partner observer {k.observer}</p>
       <Kumpulan foto={milik(isi.foto)} video={milik(isi.video)} cerita={milik(isi.cerita)} kosong="Belum ada kenangan untuk kelas ini." />
