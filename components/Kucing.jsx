@@ -41,7 +41,7 @@ export default function Kucing() {
   const ref = (n) => (e) => { el[n] = e; };
   // x, y: posisi kaki; arah: 1 kiri, -1 kanan; kesal: naik tiap disenggol
   const k = useRef(null);
-  if (!k.current) k.current = { x: 314, y: 397, s: 1.02, arah: 1, hadap: 1, putar: 0, di: 'jendela', pose: 'tidur', wajah: 'tidur', kesal: 0, sibuk: false, elus: 0, kenyang: 0, hidup: true, jam: [], no: 0, raf: 0, t: 0, lalu: 0, laju: 0, putaran: 0, r: rangkaBaru('tidur'), w: { mata: 0, senang: 0, galak: 0, mulut: 0, kuping: 0, bulu: 0, lx: -3, ly: 0, miring: 0 }, mulut: 0, kedip: 2, tikus: null, tugas: null, bulu: 0, miring: 0 };
+  if (!k.current) k.current = { x: 314, y: 397, s: 1.02, arah: 1, hadap: 1, putar: 0, di: 'jendela', pose: 'tidur', wajah: 'tidur', kesal: 0, sibuk: false, elus: 0, kenyang: 0, hidup: true, jam: [], no: 0, raf: 0, t: 0, lalu: 0, laju: 0, putaran: 0, r: rangkaBaru('tidur'), w: { mata: 0, senang: 0, galak: 0, mulut: 0, kuping: 0, bulu: 0, lx: -3, ly: 0, miring: 0 }, mulut: 0, kedip: 2, tikus: null, musik: false, tugas: null, bulu: 0, miring: 0 };
   const m = k.current;
 
   // ---------- menggambar satu bingkai
@@ -97,6 +97,8 @@ export default function Kucing() {
     }
     if (m.pose === 'marah') sasar.tengah = [p.tengah[0] + Math.sin(m.t * 70) * 1.600, p.tengah[1], p.tengah[2]];
     if (m.goyangPantat) sasar.pinggul = [p.pinggul[0] + Math.sin(m.t * 34) * 3, p.pinggul[1], p.pinggul[2]];
+    // ikut mengangguk kalau radionya menyala
+    if (m.musik && m.wajah === 'melek' && !m.laju && !m.terbang && (m.pose === 'duduk' || m.pose === 'angkat')) { const a = m.t * 4.900; sasar.kepala = [p.kepala[0] + Math.sin(a) * 4.500, p.kepala[1] + Math.abs(Math.cos(a)) * 3.500, p.kepala[2] + Math.sin(a) * 7]; sasar.leher = [p.leher[0] + Math.sin(a) * 2, p.leher[1] + Math.abs(Math.cos(a)) * 1.500, p.leher[2]]; }
     if (m.wajah === 'senang') sasar.kepala = [p.kepala[0] + Math.sin(m.t * 5) * 2.500, p.kepala[1] + 1, p.kepala[2]];
     langkahRangka(m.r, sasar, TEMPAT[m.di].tepi && p.tepi ? p.tepi : p.ekor, dt);
     // wajah
@@ -233,7 +235,8 @@ export default function Kucing() {
     m.hidup = true; if (pelan()) diamkan(); else putar(); keluyuran();
     const lirik = (e) => { const b = svg.current?.getBoundingClientRect(); if (b) m.tikus = { x: ((e.clientX - b.x) * 1440) / b.width, y: ((e.clientY - b.y) * 1440) / b.width }; };
     window.addEventListener('pointermove', lirik, { passive: true });
-    return () => { m.hidup = false; batal(); cancelAnimationFrame(m.raf); window.removeEventListener('pointermove', lirik); };
+    const dengar = (e) => { m.musik = e.detail; }; window.addEventListener('musik-pingit', dengar);
+    return () => { m.hidup = false; batal(); cancelAnimationFrame(m.raf); window.removeEventListener('pointermove', lirik); window.removeEventListener('musik-pingit', dengar); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Garis luar semua bagian digambar lebih dulu, baru isinya di atas. Karena itu kepala, leher, badan, dan kaki menyatu tanpa garis sambungan.

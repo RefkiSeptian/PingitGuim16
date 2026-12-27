@@ -19,6 +19,8 @@ Buka http://localhost:3000. Selama belum sinkron, yang tampil adalah data contoh
 2. `npm run sync` menambahkan foto baru ke tab **Foto** di Sheet.
 3. Baris yang kolom `tampilkan`-nya berisi `ya` disalin ke web. Kalau diganti `tidak`, fotonya hilang dari web di sinkronisasi berikutnya.
 
+Lagu untuk tape compo diunggah ke folder **Musik** (MP3 atau M4A, paling besar 15 MB). Barisnya muncul di tab **Musik** dengan kolom `file`, `judul`, `artis`, `tampilkan`. Pakai rekaman sendiri atau musik yang memang boleh dipasang, karena web ini bisa dibuka umum.
+
 Fase ditentukan dari tanggal. Khusus tab **Surat**, tambahkan kolom `fase` berisi `praaksi`, `aksi`, atau `pascaaksi`. Kalau kosong, surat masuk ke aksi.
 
 ## Mengatur sinkronisasi

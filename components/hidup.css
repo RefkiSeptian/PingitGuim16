@@ -67,19 +67,52 @@
 
 .b-lampu span { bottom: -44px; }
 
-/* Komputer, kopi, kaset */
+/* Komputer, kaset */
 .layar-tv { position: absolute; left: 39.7%; top: 37.4%; width: 18.6%; height: 22.6%; border-radius: 6px; overflow: hidden; pointer-events: none; }
 .layar-tv::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent, #ffffff38 45%, #ffffff38 55%, transparent); height: 34%; animation: sapuan 5s linear infinite; }
 @keyframes sapuan { from { transform: translateY(-110%); } to { transform: translateY(320%); } }
-.uap { animation: uap 3.4s ease-out infinite; }
-.uap.b { animation-delay: -1.2s; }
-.uap.c { animation-delay: -2.3s; }
-@keyframes uap { 0% { opacity: 0; transform: translateY(10px) scaleY(.6); } 35% { opacity: .85; } 100% { opacity: 0; transform: translate(4px, -26px) scaleY(1.25); } }
 .putar { animation: putar 2.2s linear infinite; }
 .panggung:has(.kedip) .gulungan { animation: putar .3s linear infinite; }
 .penunjuk { animation: goyang-x 1.1s ease-in-out infinite alternate; }
 @keyframes putar { to { transform: rotate(1turn); } }
 @keyframes goyang-x { to { transform: translateX(5px); } }
+
+/* Tape compo */
+.r-tombol rect, .r-tombol path { transition: transform .08s; }
+.r-tombol { transition: transform .08s; }
+.r-tombol:active { transform: translateY(2px); }
+.r-vol { cursor: ew-resize; touch-action: none; }
+.i-jeda, .panggung[data-musik='main'] .i-main { display: none; }
+.panggung[data-musik='main'] .i-jeda { display: inline; }
+.r-lampu { transition: fill .2s; }
+.panggung[data-musik='main'] .r-lampu { fill: #ff7a5a; }
+.judul-lagu { position: absolute; right: 1%; bottom: 33%; pointer-events: none; text-align: right; }
+.judul-lagu span { display: inline-block; max-width: 40ch; padding: 4px 16px; border: 2.5px solid var(--tinta); border-radius: 14px 14px 3px 14px; background: var(--kertas); line-height: 1.15; opacity: 0; transition: opacity .2s; }
+.judul-lagu small { font-size: 16px; }
+.judul-lagu .muncul { animation: judul 4.2s ease-out; }
+.panggung[data-sorot='radio'] .judul-lagu span { opacity: 1; animation: none; }
+@keyframes judul { from { opacity: 0; transform: translateY(12px) scale(.9); } 6%, 88% { opacity: 1; transform: none; } to { opacity: 0; } }
+.not { position: absolute; left: 91.5%; top: 71%; font-style: normal; pointer-events: none; color: var(--kertas); text-shadow: 0 0 3px var(--tinta), 0 0 3px var(--tinta), 0 0 2px var(--tinta); }
+.not b { position: absolute; font-weight: 400; font-family: system-ui, sans-serif; font-size: clamp(16px, 1.8vw, 28px); opacity: 0; animation: not 3.9s ease-out infinite; }
+.not b:nth-child(2) { left: 26px; animation-delay: 1.3s; }
+.not b:nth-child(3) { left: -34px; animation-delay: 2.6s; }
+@keyframes not { from { opacity: 0; transform: translateY(8px) rotate(-12deg) scale(.6); } 20% { opacity: 1; } to { opacity: 0; transform: translate(16px, -92px) rotate(16deg) scale(1.1); } }
+
+/* Mainan: tiap satu bisa ditekan dan bergerak sesuai bendanya */
+.lukisan .mainan { transform-origin: 50% 100%; }
+.g-mainan[data-kelas='Kelas 1']:hover .mainan { animation: maju .7s ease-in-out infinite alternate; }
+.g-mainan[data-kelas='Kelas 2']:hover .mainan { animation: goyang .22s ease-in-out infinite alternate; }
+.g-mainan[data-kelas='Kelas 3']:hover .mainan { animation: patuk .5s ease-in-out infinite alternate; }
+.g-mainan[data-kelas='Kelas 4']:hover .mainan { animation: goyang .9s ease-in-out infinite alternate; }
+.g-mainan[data-kelas='Kelas 5']:hover .mainan { animation: robot .45s steps(2, jump-none) infinite alternate; }
+.g-mainan[data-kelas='Kelas 6']:hover .mainan { animation: kuda .6s ease-in-out infinite alternate; }
+@keyframes maju { from { transform: translateX(-3px); } to { transform: translateX(5px); } }
+@keyframes goyang { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes patuk { from { transform: rotate(0); } to { transform: rotate(-7deg); } }
+@keyframes robot { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes kuda { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.b-mainan span { bottom: auto; top: 100%; font-size: 16px; padding: 1px 9px; }
+.b-mainan.nyala span { opacity: 1; }
 
 /* Benda bereaksi waktu didekati. Tidak ada kotak: yang terang adalah bendanya. */
 .lukisan .gantung, .lukisan [class^='g-'] { cursor: pointer; transition: filter .15s; }

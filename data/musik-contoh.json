@@ -1,0 +1,5 @@
+[
+  { "id": "m1", "judul": "Sore di Meja", "artis": "Musik contoh", "src": "/contoh/musik/sore-di-meja.mp3" },
+  { "id": "m2", "judul": "Jalan Menanjak", "artis": "Musik contoh", "src": "/contoh/musik/jalan-menanjak.mp3" },
+  { "id": "m3", "judul": "Lampu Tidur", "artis": "Musik contoh", "src": "/contoh/musik/lampu-tidur.mp3" }
+]
