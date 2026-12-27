@@ -14,10 +14,9 @@ button:disabled { opacity: .4; cursor: default; }
 .panggung { position: relative; width: min(100vw, 160dvh); aspect-ratio: 1.6; margin: auto; overflow: hidden; }
 .lukisan, .lukisan svg { display: block; width: 100%; height: 100%; }
 .tunggu { position: absolute; inset: 0; display: grid; place-items: center; color: #f3e3b8; }
-.benda { position: absolute; min-height: 0; padding: 0; border: 0; border-radius: 18px; background: transparent; transition: background .2s, box-shadow .2s; }
-.benda:hover, .benda:focus-visible { background: #fff4be3d; box-shadow: 0 0 0 4px #ffe27a; }
+.benda { position: absolute; min-height: 0; padding: 0; border: 0; border-radius: 18px; background: transparent; pointer-events: none; }
 .benda span { position: absolute; left: 50%; bottom: -10px; translate: -50% 0; white-space: nowrap; padding: 3px 12px; border: 2.5px solid var(--tinta); border-radius: 10px; background: var(--kertas); font-size: 18px; opacity: 0; transition: opacity .2s; }
-.benda:hover span, .benda:focus-visible span { opacity: 1; }
+.benda:focus-visible span { opacity: 1; }
 .kedip { position: absolute; inset: 0; background: repeating-linear-gradient(#e8f3ef 0 3px, #b9cfca 3px 6px); animation: kedip .7s ease-in-out both; pointer-events: none; }
 @keyframes kedip { 0%, 100% { opacity: 0; } 15% { opacity: .5; } 25% { opacity: .2; } 45% { opacity: 1; } 65% { opacity: .4; } }
 
@@ -74,8 +73,8 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; back
   .ruang { overflow-x: auto; justify-content: start; }
   .panggung { width: 160dvh; height: 100dvh; margin: 0; }
 }
-@media (hover: none) { .benda span { opacity: 1; font-size: 16px; padding: 2px 9px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; } .kedip { display: none; } }
+@media (hover: none) { .benda span { opacity: 1; pointer-events: auto; font-size: 16px; padding: 2px 9px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .kedip { display: none; } }
 .bulan button { flex: none; }
 @media (max-width: 560px) {
   .bulan { flex-wrap: wrap; justify-content: space-between; }
