@@ -20,7 +20,6 @@ button:disabled { opacity: .4; cursor: default; }
 .benda:hover span, .benda:focus-visible span { opacity: 1; }
 .kedip { position: absolute; inset: 0; background: repeating-linear-gradient(#e8f3ef 0 3px, #b9cfca 3px 6px); animation: kedip .7s ease-in-out both; pointer-events: none; }
 @keyframes kedip { 0%, 100% { opacity: 0; } 15% { opacity: .5; } 25% { opacity: .2; } 45% { opacity: 1; } 65% { opacity: .4; } }
-.pita { position: fixed; left: 12px; top: 12px; padding: 2px 12px; border-radius: 8px; background: var(--kertas); border: 2px solid var(--tinta); font-size: 17px; }
 
 dialog { width: min(880px, 94vw); max-height: 90dvh; padding: 0; overflow: auto; color: inherit; border: 3px solid var(--tinta); border-radius: 22px; background: var(--kertas); }
 dialog[open] { animation: angkat .3s ease-out; }
@@ -66,6 +65,11 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; back
 .gerbang p { max-width: 30em; }
 .tombol { display: inline-grid; align-items: center; text-decoration: none; }
 
+/* Layar lebar: meja memenuhi layar. Yang terpotong terutama bagian atas, kaset di bawah tetap terlihat. */
+@media (min-aspect-ratio: 8/5) {
+  .ruang { align-items: start; }
+  .panggung { --lebar: min(100vw, 210dvh); width: var(--lebar); margin: calc((100dvh - var(--lebar) / 1.6) * .78) auto 0; }
+}
 @media (max-aspect-ratio: 13/10) {
   .ruang { overflow-x: auto; justify-content: start; }
   .panggung { width: 160dvh; height: 100dvh; margin: 0; }

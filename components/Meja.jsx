@@ -76,7 +76,6 @@ export default function Meja({ data, faseAwal }) {
         ))}
         {kedip && <div className="kedip" aria-hidden="true" />}
       </div>
-      {data.contoh && <p className="pita">Masih data contoh</p>}
 
       <dialog ref={dialog} className={`kertas ${buka || ''}`} onClose={() => setBuka(null)} onClick={(e) => { if (e.target === dialog.current) setBuka(null); }}>
         {buka && (
