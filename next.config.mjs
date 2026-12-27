@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 export default {
-  // Foto disimpan di data/, bukan public/, supaya hanya bisa dibuka setelah login.
+  // Foto disimpan di data/, bukan public/, supaya ikut terkunci kalau login dipakai.
   outputFileTracingIncludes: { '/': ['./data/**/*'], '/foto/[file]': ['./data/foto/**/*'] },
   async headers() {
     return [{ source: '/:path*', headers: [

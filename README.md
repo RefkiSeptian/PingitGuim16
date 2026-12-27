@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Buka http://localhost:3000. Selama belum sinkron, yang tampil adalah data contoh. Di komputer sendiri web terbuka tanpa login; saat online, web terkunci sampai login diatur.
+Buka http://localhost:3000. Selama belum sinkron, yang tampil adalah data contoh. Web terbuka tanpa login, jadi siapa pun yang punya link bisa melihat isinya.
 
 ## Alur data
 
@@ -29,7 +29,9 @@ Fase ditentukan dari tanggal. Khusus tab **Surat**, tambahkan kolom `fase` beris
 4. Salin `.env.example` menjadi `.env.local`. Isi `GOOGLE_SERVICE_ACCOUNT_JSON` dengan isi file JSON dalam satu baris, diapit tanda kutip tunggal.
 5. Jalankan `npm run sync`.
 
-## Mengatur login
+## Mengatur login (opsional)
+
+Pakai ini kalau web mau dibatasi untuk email tertentu saja.
 
 1. Di project Google Cloud yang sama, buat **OAuth client ID** jenis Web application.
 2. Isi Authorized redirect URI: `http://localhost:3000/api/auth/callback/google` dan `https://ALAMAT-WEB/api/auth/callback/google`.
@@ -38,7 +40,7 @@ Fase ditentukan dari tanggal. Khusus tab **Surat**, tambahkan kolom `fase` beris
 ## Menaruh online
 
 1. Unggah ke repo GitHub yang **private**. Foto tersimpan di repo, jadi jangan pernah dibuat publik. Foto yang sudah dihapus dari web masih ada di riwayat repo.
-2. Import repo itu di Vercel, lalu isi variabel login di Environment Variables. `NEXTAUTH_URL` diisi alamat web.
+2. Import repo itu di Vercel, lalu Deploy. Kalau memakai login, isi variabelnya di Environment Variables, dan `NEXTAUTH_URL` diisi alamat web.
 3. Di GitHub, isi Settings > Secrets and variables > Actions: `SHEET_ID`, `DRIVE_FOLDER_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`. Sinkronisasi lalu berjalan tiap jam.
 
 ## Isi folder

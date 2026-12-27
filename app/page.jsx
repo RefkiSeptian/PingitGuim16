@@ -13,7 +13,7 @@ export default async function Halaman({ searchParams }) {
       <main className="gerbang">
         <h1>Kenangan Pingit</h1>
         {akses === 'belum-diatur' ? (
-          <p>Login belum diatur, jadi isinya dikunci dulu. Langkahnya ada di README.</p>
+          <p>Pengaturan login belum lengkap, jadi isinya dikunci dulu. Langkahnya ada di README.</p>
         ) : (
           <>
             <p>{error ? 'Akun itu belum terdaftar. Minta admin menambahkan emailmu.' : 'Album ini khusus tim. Masuk dengan akun Google yang sudah didaftarkan.'}</p>
