@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { sedangBisu } from './Suara';
 
 const KUNCI = 'pingit-musik';
 const ingat = () => { try { return JSON.parse(localStorage.getItem(KUNCI)) || {}; } catch { return {}; } };
@@ -16,7 +17,7 @@ export default function Radio({ musik }) {
   useEffect(() => {
     const panggung = akar.current.closest('.panggung'); if (!musik.length) { panggung.dataset.musik = 'kosong'; aksi.current = { putar: () => setStatus((s) => ({ ...s, tampil: s.tampil + 1 })) }; }
     const audio = new Audio(); audio.preload = 'none';
-    const lama = ingat(); const s = { ctx: null, gain: null, telinga: null, data: null, vol: jepit(lama.vol ?? .5, 0, 1), main: false, mau: !lama.mati, urutan: acakUrutan(musik.length), ke: 0, putar: 0, laju: 0, ngebut: 0, dentum: 0, redam: 1, raf: 0, lalu: 0, gagal: 0, hidup: true };
+    const lama = ingat(); const s = { ctx: null, gain: null, telinga: null, data: null, vol: jepit(lama.vol ?? .5, 0, 1), main: false, mau: !lama.mati, urutan: acakUrutan(musik.length), ke: 0, putar: 0, laju: 0, ngebut: 0, dentum: 0, redam: 1, bisu: sedangBisu(), raf: 0, lalu: 0, gagal: 0, hidup: true };
     // Lagu pertama tidak boleh sama dengan kunjungan sebelumnya.
     if (musik.length > 1 && musik[s.urutan[0]].id === lama.terakhir) s.urutan.push(s.urutan.shift());
     const el = (n) => panggung.querySelectorAll(`.lukisan ${n}`);
@@ -31,10 +32,10 @@ export default function Radio({ musik }) {
       s.ctx = new Ctx(); s.gain = s.ctx.createGain(); s.gain.gain.value = 0; s.telinga = s.ctx.createAnalyser(); s.telinga.fftSize = 256; s.data = new Uint8Array(s.telinga.frequencyBinCount);
       s.ctx.createMediaElementSource(audio).connect(s.telinga); s.telinga.connect(s.gain); s.gain.connect(s.ctx.destination);
     };
-    const volume = (ms = 250) => { if (!s.ctx) return; const g = s.gain.gain; const t = s.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime((s.main ? s.vol ** 1.6 : 0) * s.redam, t + ms / 1000); };
+    const volume = (ms = 250) => { if (!s.ctx) return; const g = s.gain.gain; const t = s.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime((s.main && !s.bisu ? s.vol ** 1.6 : 0) * s.redam, t + ms / 1000); };
     // Bunyi "cetek" tombol, dibuat langsung tanpa berkas.
     const cetek = (n = 1) => {
-      if (!s.ctx || s.ctx.state !== 'running') return;
+      if (!s.ctx || s.bisu || s.ctx.state !== 'running') return;
       const t = s.ctx.currentTime; const L = Math.floor(s.ctx.sampleRate * .035); const b = s.ctx.createBuffer(1, L, s.ctx.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (L * .14));
       const src = s.ctx.createBufferSource(); src.buffer = b; src.playbackRate.value = n; const f = s.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1900 * n; const g = s.ctx.createGain(); g.gain.value = .35 * Math.max(.25, s.vol); src.connect(f); f.connect(g); g.connect(s.ctx.destination); src.start(t);
     };
@@ -67,7 +68,7 @@ export default function Radio({ musik }) {
 
     // Musik mulai di sentuhan pertama di mana pun; peramban tidak mengizinkan lebih awal.
     const pancing = async (e) => {
-      if (e.target.closest?.('.g-radio, .kendali-radio')) return; // tombol radio mengurus dirinya sendiri
+      if (e.target.closest?.('.g-radio [data-r], .kendali-radio')) return; // tombol radio mengurus dirinya sendiri
       if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Tab')) return;
       if (await mainkan()) lepasPancing();
     };
@@ -82,7 +83,7 @@ export default function Radio({ musik }) {
     // Tombol dan garis volume di gambar
     const klik = (e) => {
       const g = e.target.closest?.('.lukisan .g-radio'); if (!g || s.baruGeser) { s.baruGeser = false; return; }
-      const r = e.target.closest('[data-r]')?.dataset.r; if (r !== 'vol') aksi.current[r || 'putar']?.();
+      const r = e.target.closest('[data-r]')?.dataset.r; if (r && r !== 'vol') aksi.current[r]?.(); // hanya tombolnya, bodi radio tidak
     };
     const aturVol = (e) => {
       const g = s.geser; const b = g.ownerSVGElement.getBoundingClientRect(); const x = ((e.clientX - b.x) * 1440) / b.width;
@@ -92,6 +93,8 @@ export default function Radio({ musik }) {
     const gerak = (e) => { if (s.geser) aturVol(e); };
     const lepas = () => { if (!s.geser) return; s.geser = null; simpan({ vol: s.vol }); s.baruGeser = true; setTimeout(() => { s.baruGeser = false; }, 60); };
     panggung.addEventListener('click', klik); panggung.addEventListener('pointerdown', turun); window.addEventListener('pointermove', gerak); window.addEventListener('pointerup', lepas); window.addEventListener('pointercancel', lepas);
+
+    const diam = (e) => { s.bisu = e.detail; volume(200); }; window.addEventListener('bisu-pingit', diam);
 
     const tenang = matchMedia('(prefers-reduced-motion: reduce)');
     const bingkai = (kini) => {
@@ -114,7 +117,7 @@ export default function Radio({ musik }) {
 
     return () => {
       s.hidup = false; lepasPancing(); clearTimeout(s.ganti); cancelAnimationFrame(s.raf); audio.pause(); audio.removeAttribute('src'); s.ctx?.close();
-      panggung.removeEventListener('click', klik); panggung.removeEventListener('pointerdown', turun); window.removeEventListener('pointermove', gerak); window.removeEventListener('pointerup', lepas); window.removeEventListener('pointercancel', lepas);
+      window.removeEventListener('bisu-pingit', diam); panggung.removeEventListener('click', klik); panggung.removeEventListener('pointerdown', turun); window.removeEventListener('pointermove', gerak); window.removeEventListener('pointerup', lepas); window.removeEventListener('pointercancel', lepas);
     };
   }, [musik]);
 

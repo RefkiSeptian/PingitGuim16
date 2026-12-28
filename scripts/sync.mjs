@@ -38,7 +38,7 @@ export function susun(tab, berkas, lagu = []) {
   const foto = pilih('Foto', true).flatMap((r) => {
     const b = cari.get(kunci(r.tanggal, r.file));
     if (!b) { catatan.push(`Tab Foto baris ${r.nomor}: file "${r.file}" tidak ada di folder ${r.tanggal}.`); return []; }
-    return [{ id: b.id, tanggal: r.tanggal, src: `/foto/${b.id}.webp`, kelas: r.kelas || 'Umum', caption: r.caption || '', pengunggah: r.pengunggah || '' }];
+    return [{ id: b.id, tanggal: r.tanggal, src: `/foto/${b.id}.webp`, kecil: `/foto/${b.id}-k.webp`, kelas: r.kelas || 'Umum', caption: r.caption || '', pengunggah: r.pengunggah || '' }];
   });
   const video = pilih('Video', true).filter((r) => {
     if (/^https:\/\//.test(r.link)) return true;
@@ -149,6 +149,9 @@ async function jalankan() {
         } catch { catatan.push(`Foto "${f.caption || f.id}" (${f.tanggal}) gagal disalin: ${e.message}`); continue; }
       }
     }
+    // Versi kecil untuk dinding dan layar komputer.
+    const mini = path.join(FOTO, `${f.id}-k.webp`);
+    try { await access(mini); } catch { await sharp(tujuan).resize({ width: 480, height: 480, fit: 'inside' }).webp({ quality: 74 }).toFile(mini); }
     jadi.push(f);
   }
   hasil.foto = jadi;
@@ -167,7 +170,7 @@ async function jalankan() {
   for (const n of await readdir(LAGU)) if (/\.(mp3|m4a|ogg|wav)$/.test(n) && !pakaiLagu.has(n)) await rm(path.join(LAGU, n));
 
   // Foto yang tidak lagi "ya" ikut dihapus dari web.
-  const pakai = new Set(jadi.map((f) => `${f.id}.webp`));
+  const pakai = new Set(jadi.flatMap((f) => [`${f.id}.webp`, `${f.id}-k.webp`]));
   for (const n of await readdir(FOTO)) if (n.endsWith('.webp') && !pakai.has(n)) await rm(path.join(FOTO, n));
   await writeFile(path.join(DATA, 'kenangan.json'), `${JSON.stringify(hasil, null, 2)}\n`);
   console.log(`Selesai: ${hasil.foto.length} foto, ${hasil.video.length} video, ${hasil.surat.length} surat, ${hasil.cerita.length} cerita, ${hasil.musik.length} lagu.`);

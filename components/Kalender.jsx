@@ -9,10 +9,10 @@ const tgl = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date
 const geser = (bulan, n) => { const d = tgl(bulan); d.setMonth(d.getMonth() + n); return `${d.getFullYear()}-${dua(d.getMonth() + 1)}`; };
 export const panjang = (k) => tgl(k).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-export default function Kalender({ fase, isi }) {
+export default function Kalender({ fase, isi, awal: dipilih }) {
   const { mulai, akhir, buka } = FASE[fase];
   const [bulan, setBulan] = useState(buka);
-  const [hari, setHari] = useState(null);
+  const [hari, setHari] = useState(dipilih || null);
   const per = (jenis, k) => isi[jenis].filter((x) => x.tanggal === k);
   const jumlah = (k) => per('foto', k).length + per('video', k).length + per('cerita', k).length;
 

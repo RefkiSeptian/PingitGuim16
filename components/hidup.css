@@ -10,14 +10,12 @@
 .awan.c { animation-duration: 32s; }
 .burung { animation: terbang 24s linear infinite; }
 .pantul { animation: redup 2.4s ease-in-out infinite alternate; }
-.lukisan .tirai { transform-origin: 50% 0; animation: tirai 6s ease-in-out infinite alternate; }
 .lukisan .daun { transform-origin: 50% 100%; animation: daun 4.5s ease-in-out infinite alternate; }
 @keyframes hujan { to { transform: translate(-95px, 380px); } }
 @keyframes riak { from { transform: scale(.1); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
 @keyframes melayang { from { transform: translateX(-14px); } to { transform: translateX(26px); } }
 @keyframes terbang { 0% { transform: translate(260px, 20px); } 45% { transform: translate(-60px, -26px); } 70%, 100% { transform: translate(-460px, -10px); } }
 @keyframes redup { from { opacity: .45; } to { opacity: 1; } }
-@keyframes tirai { from { transform: skewX(-.7deg); } to { transform: skewX(1.1deg); } }
 @keyframes daun { from { transform: rotate(-1.4deg); } to { transform: rotate(1.8deg); } }
 
 /* Lapisan untuk kucing dan tali: hanya bentuknya yang bisa disentuh */
@@ -28,10 +26,10 @@
 
 /* Kucing */
 .si-kucing { cursor: pointer; transition: filter .35s; }
-.praaksi .si-kucing { filter: brightness(.84) saturate(.9); }
-.pascaaksi .si-kucing { filter: brightness(.88) sepia(.16); }
-.praaksi.padam .si-kucing { filter: brightness(.6) saturate(.8); }
-.pascaaksi.padam .si-kucing { filter: brightness(.72) sepia(.12); }
+.r-gelap .si-kucing { filter: brightness(.84) saturate(.9); }
+.r-senja .si-kucing { filter: brightness(.88) sepia(.16); }
+.r-gelap.padam .si-kucing { filter: brightness(.6) saturate(.8); }
+.r-senja.padam .si-kucing { filter: brightness(.72) sepia(.12); }
 .bayang { fill: #2b1720; pointer-events: none; }
 .balon { position: absolute; width: 0; height: 0; pointer-events: none; }
 .balon p span { position: absolute; left: 0; bottom: 0; translate: -50% 0; white-space: nowrap; padding: 2px 14px; border: 2.5px solid var(--tinta); border-radius: 14px 14px 14px 3px; background: var(--kertas); animation: muncul .2s ease-out; }
@@ -47,25 +45,95 @@
 
 /* Lampu dan cahaya. Arah bayangannya sudah dihitung di gambar; di sini hanya nyala dan matinya. */
 .cahaya, .gelap, .remang, .cahaya-layar, .corong, .bohlam-lampu circle { transition: opacity .18s, fill .18s; }
-.gelap, .cahaya-layar, .padam .cahaya, .padam .remang, .aksi .remang { opacity: 0; }
-.aksi .cahaya { opacity: .55; }
-.aksi.padam .cahaya { opacity: 0; }
-.pascaaksi .remang { opacity: .6; }
-.praaksi.padam .gelap { opacity: .5; }
-.pascaaksi.padam .gelap { opacity: .26; }
-.praaksi.padam .cahaya-layar { opacity: 1; }
-.pascaaksi.padam .cahaya-layar { opacity: .5; }
+.gelap, .cahaya-layar, .padam .cahaya, .padam .remang, .r-siang .remang { opacity: 0; }
+.r-siang .cahaya { opacity: .55; }
+.r-siang.padam .cahaya { opacity: 0; }
+.r-senja .remang { opacity: .6; }
+.r-gelap.padam .gelap { opacity: .5; }
+.r-senja.padam .gelap { opacity: .26; }
+.r-gelap.padam .cahaya-layar { opacity: 1; }
+.r-senja.padam .cahaya-layar { opacity: .5; }
 .padam .corong { fill: #b3aa92; }
 .padam .bohlam-lampu circle { fill: #d8d2c0; }
 /* Porosnya siku lampu; sudutnya diatur Tali.jsx */
 .lukisan .lampu-kepala { transform-box: view-box; transform-origin: 0 0; }
 .gagang { fill: #d2a548; transition: fill .2s; }
-.praaksi .gagang { fill: #bd9544; }
-.praaksi.padam .gagang { fill: #8d7650; }
+.r-gelap .gagang { fill: #bd9544; }
+.r-gelap.padam .gagang { fill: #8d7650; }
 .bohlam ellipse, .bohlam circle { animation: redup 2.6s ease-in-out infinite alternate; }
 .bohlam:nth-of-type(even) ellipse, .bohlam:nth-of-type(even) circle { animation-delay: -1.7s; }
 
 .b-lampu span { bottom: -44px; }
+
+/* Waktu di luar jendela */
+.w { opacity: 0; visibility: hidden; transition: opacity 1.4s, visibility 1.4s; }
+.waktu-pagi .w-pagi, .waktu-siang .w-siang, .waktu-sore .w-sore, .waktu-malam .w-malam { opacity: 1; visibility: visible; }
+.v-senja { opacity: 0; visibility: hidden; transition: opacity 1.4s, visibility 1.4s; }
+.waktu-sore .v-senja { opacity: 1; visibility: visible; }
+.waktu-sore .v-siang { visibility: hidden; transition: visibility 1.4s; }
+.pascaaksi .g-jendela .w-sore { display: none; }
+.praaksi .bintang { display: none; }
+.praaksi.waktu-sore .g-jendela .w-sore { opacity: .5; }
+.kabut { animation: melayang 18s ease-in-out infinite alternate; }
+.kelip { animation: redup 1.7s ease-in-out infinite alternate; }
+.suasana { fill: #fff; opacity: 0; transition: opacity 1.4s, fill 1.4s; pointer-events: none; }
+.waktu-pagi .suasana { fill: #ffdca0; opacity: .09; }
+.waktu-sore .suasana { fill: #ff7a2e; opacity: .15; }
+.praaksi .suasana { fill: #2c3f6e; opacity: .2; }
+.praaksi.waktu-sore .suasana { fill: #5a4668; opacity: .22; }
+.waktu-malam .suasana { fill: #18204e; opacity: .27; }
+.waktu-malam.padam .gelap { opacity: .62; }
+.waktu-malam.terang .cahaya { opacity: 1; }
+.awal .gelap, .r-siang.awal .gelap, .r-senja.awal .gelap { opacity: .84; }
+.awal .cahaya-layar { opacity: .6; }
+
+/* Tirai: digerakkan components/Tirai.jsx */
+.g-tirai { cursor: grab; touch-action: none; }
+.lukisan .g-tirai .lipit { transform-box: view-box; transform-origin: 0 0; animation: none; transition: none; }
+.menarik, .menarik * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.b-tirai span { bottom: auto; top: 0; }
+@media (hover: hover) { .panggung[data-sorot='tirai'] .b-tirai span { opacity: 1; } }
+
+/* Jam dinding: jarumnya diputar components/Jam.jsx */
+.lukisan .g-jam .jarum { transform-box: view-box; transform-origin: 0 0; }
+.jarum[data-bagian] { cursor: grab; touch-action: none; }
+
+/* Komputer: tombol daya dan layar yang mati */
+.layar-mati { opacity: 0; transition: opacity .12s .1s; }
+.layar-padam .layar-mati { opacity: 1; transition: opacity .1s; }
+.garis-mati { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.layar-padam .garis-mati { animation: padam-tv .42s ease-in both; }
+.daya-mati { opacity: 0; }
+.layar-padam .daya-mati { opacity: 1; }
+.layar-padam .layar-tv { display: none; }
+.layar-padam .cahaya-layar, .layar-padam.r-gelap.padam .cahaya-layar, .layar-padam.awal .cahaya-layar { opacity: 0; }
+.tombol-daya:active { transform: scale(.88); }
+@keyframes padam-tv { 0% { opacity: 1; transform: scale(1, 14); } 45% { opacity: 1; transform: scale(1, 1); } 80% { opacity: 1; transform: scale(.05, 1); } 100% { opacity: 0; transform: scale(0, 1); } }
+
+/* Toples: isinya baru keluar setelah tutupnya diangkat */
+.panggung .lukisan .tutup-toples[data-bagian] { transform-origin: 85% 100%; transition: transform .38s cubic-bezier(.3, 1.4, .5, 1), filter .15s; }
+.panggung:not(.toples-buka) .tutup-toples:hover, .panggung:has(.b-toples:focus-visible) .tutup-toples { transform: translateY(-4px) rotate(2deg); }
+.panggung.toples-buka .lukisan .tutup-toples { transform: translate(16px, -44px) rotate(24deg); }
+
+/* Foto asli di dinding dan layar */
+.foto-asli { opacity: 0; transition: opacity 1.1s; }
+.foto-asli.tampak { opacity: 1; }
+.layar-asli { opacity: 0; transition: opacity .8s; }
+.layar-asli.ada { opacity: 1; }
+
+/* Pembuka dan tombol suara */
+.pembuka { position: fixed; inset: 0; z-index: 3; pointer-events: none; color: #fff3cf; }
+.awal .benda span { opacity: 0; }
+.ajakan { position: absolute; z-index: 3; pointer-events: none; color: #fff3cf; left: 17%; top: 62.5%; display: flex; align-items: flex-end; gap: 6px; max-width: 34%; font-size: clamp(28px, 3vw, 44px); line-height: 1; text-shadow: 0 2px 10px #0b0a18; animation: ajak 1.3s ease-in-out infinite alternate; }
+.ajakan svg { width: 1.7em; flex: none; }
+@media (max-aspect-ratio: 13/10) { .ajakan { left: 15%; top: 59%; max-width: 13.5%; align-items: flex-start; } }
+.lewati { position: absolute; right: 20px; bottom: 20px; pointer-events: auto; background: var(--kertas); }
+.judul-besar { position: absolute; left: 50%; top: 42%; translate: -50% -50%; width: min(92vw, 720px); padding: 22px 26px; text-align: center; color: var(--tinta); background: var(--kertas); border: 3px solid var(--tinta); border-radius: 18px; animation: judul-besar 5.2s ease-out both; }
+.judul-besar b { display: block; font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: 1; color: var(--bata); }
+.judul-besar span { display: block; margin-top: 10px; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.2; }
+.tombol-suara { position: fixed; right: 12px; top: 12px; z-index: 2; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; background: var(--kertas); }
+@keyframes ajak { to { transform: translate(-6px, -8px); } }
+@keyframes judul-besar { from { opacity: 0; transform: translateY(26px) rotate(-1.5deg) scale(.94); } 9%, 88% { opacity: 1; transform: rotate(-1.5deg); } to { opacity: 0; transform: translateY(-16px) rotate(-1.5deg); } }
 
 /* Komputer, kaset */
 .layar-tv { position: absolute; left: 39.7%; top: 37.4%; width: 18.6%; height: 22.6%; border-radius: 6px; overflow: hidden; pointer-events: none; }
@@ -115,18 +183,27 @@
 .b-mainan.nyala span { opacity: 1; }
 
 /* Benda bereaksi waktu didekati. Tidak ada kotak: yang terang adalah bendanya. */
-.lukisan .gantung, .lukisan [class^='g-'] { cursor: pointer; transition: filter .15s; }
+.lukisan [data-bagian], .lukisan [data-kelas], .lukisan [data-fase], .lukisan [data-r], .lukisan .gantung:has(.bingkai) { transition: filter .15s; }
+.lukisan [data-bagian]:not([data-bagian='jam']), .lukisan [data-kelas], .lukisan [data-fase], .lukisan [data-r]:not(.r-vol), .lukisan .gantung:has(.bingkai) { cursor: pointer; }
+.layar-padam .layar-tekan { cursor: default !important; }
 .lukisan .gantung { transform-origin: 50% 0; }
-.lukisan .gantung:hover, .lukisan [class^='g-']:hover { filter: brightness(1.1); }
-.gantung:hover, .panggung:has(.b-foto:focus-visible) .gantung { animation: ayun .9s ease-in-out infinite alternate; }
-.g-kalender:hover, .g-buku:hover, .panggung:has(.b-kalender:focus-visible) .g-kalender, .panggung:has(.b-buku:focus-visible) .g-buku { animation: angkat-dikit .5s ease-out; }
-.g-toples:hover .amplop, .panggung:has(.b-toples:focus-visible) .amplop { animation: kocok .45s ease-in-out infinite alternate; }
-.g-rak:hover, .g-kaset:hover, .panggung:has(.b-rak:focus-visible) .g-rak { animation: getar .4s ease-in-out; }
+.lukisan .gantung:has(.bingkai):hover, .lukisan g[data-bagian]:hover, .lukisan [data-kelas]:hover, .lukisan [data-fase]:hover, .lukisan .r-tombol:hover { filter: brightness(1.12); }
+.lingkar { transition: fill-opacity .15s; }
+.lingkar:hover { fill-opacity: .38; }
+.lembar:hover { fill: #ffd98a; fill-opacity: .22; }
+.layar-tekan:hover { fill: #ffffff; fill-opacity: .1; }
+.layar-padam .layar-tekan { fill: transparent; }
+.gantung:has(.bingkai):hover, .panggung:has(.b-foto:focus-visible) .gantung { animation: ayun .9s ease-in-out infinite alternate; }
+.antologi:hover, .panggung:has(.b-kalender:focus-visible) .g-kalender, .panggung:has(.b-buku:focus-visible) .antologi { animation: angkat-dikit .5s ease-out; }
+.tutup-toples:hover ~ .amplop, .g-toples:has(.tutup-toples:hover) .amplop, .panggung:has(.b-toples:focus-visible) .amplop { animation: kocok .45s ease-in-out infinite alternate; }
+.g-rak [data-bagian]:hover, .g-kaset:hover, .panggung:has(.b-rak:focus-visible) .g-rak { animation: getar .4s ease-in-out; }
 .panggung[data-sorot='kalender'] .b-kalender span,
 .panggung[data-sorot='komputer'] .b-komputer span,
 .panggung[data-sorot='foto'] .b-foto span,
 .panggung[data-sorot='rak'] .b-rak span,
 .panggung[data-sorot='buku'] .b-buku span,
+.panggung[data-sorot='jam'] .b-jam span,
+.panggung[data-sorot='daya'] .b-daya span,
 .panggung[data-sorot='toples'] .b-toples span { opacity: 1; }
 @keyframes ayun { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
 @keyframes angkat-dikit { 40% { transform: translateY(-9px) rotate(-1deg); } 75% { transform: translateY(2px); } }
@@ -135,3 +212,7 @@
 
 /* Berhenti selama kertas terbuka, supaya ringan. */
 .ruang:has(dialog[open]) .panggung * { animation-play-state: paused; }
+.b-jam span { bottom: -36px; }
+/* Di HP: label penanda saja, yang ditarik tetap bendanya */
+@media (hover: none) { .b-daya span { display: none; } .panggung .b-jam span, .panggung .b-tirai span, .panggung .b-lampu span { pointer-events: none; } }
+.g-tirai *, .jarum[data-bagian] *, .r-vol * { touch-action: none; }

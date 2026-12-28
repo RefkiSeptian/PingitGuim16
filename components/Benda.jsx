@@ -26,8 +26,8 @@ function Layar({ v }) {
     : <p className="kosong">{/^https:\/\//.test(v.link) ? <a href={v.link} target="_blank" rel="noreferrer">Buka video di tab baru</a> : 'Link video ini tidak bisa dibuka.'}</p>;
 }
 
-function Polaroid({ foto }) {
-  const [besar, setBesar] = useState(null);
+function Polaroid({ foto, awal }) {
+  const [besar, setBesar] = useState(foto.find((f) => String(f.id) === awal) ?? null);
   if (besar) {
     return (
       <figure className="besar">
@@ -41,7 +41,7 @@ function Polaroid({ foto }) {
     <div className="polaroid">
       {foto.map((f, i) => (
         <button key={f.id} type="button" style={{ rotate: `${[-2, 1.5, -1, 2][i % 4]}deg` }} onClick={() => setBesar(f)}>
-          <img src={f.src} alt={f.caption || `Foto ${pendek(f.tanggal)}`} loading="lazy" /><span>{f.caption || pendek(f.tanggal)}</span>
+          <img src={f.kecil || f.src} alt={f.caption || `Foto ${pendek(f.tanggal)}`} loading="lazy" /><span>{f.caption || pendek(f.tanggal)}</span>
         </button>
       ))}
     </div>
@@ -59,8 +59,8 @@ export function Kumpulan({ foto, video, cerita, kosong }) {
   );
 }
 
-export function DindingFoto({ foto }) {
-  return <><h2>Dinding foto</h2>{foto.length ? <Polaroid foto={foto} /> : <p className="kosong">Dindingnya masih kosong di fase ini.</p>}</>;
+export function DindingFoto({ foto, awal }) {
+  return <><h2>Dinding foto</h2>{foto.length ? <Polaroid foto={foto} awal={awal} /> : <p className="kosong">Dindingnya masih kosong di fase ini.</p>}</>;
 }
 
 export function Komputer({ video }) {

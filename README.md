@@ -41,7 +41,7 @@ Pakai ini kalau web mau dibatasi untuk email tertentu saja.
 
 ## Menaruh online
 
-1. Unggah ke repo GitHub yang **private**. Foto tersimpan di repo, jadi jangan pernah dibuat publik. Foto yang sudah dihapus dari web masih ada di riwayat repo.
+1. Unggah ke repo GitHub. Foto yang tampil di web ikut tersimpan di repo, dan yang sudah dihapus masih ada di riwayatnya. Jadi isi `ya` hanya untuk foto yang memang boleh dilihat umum.
 2. Import repo itu di Vercel, lalu Deploy. Kalau memakai login, isi variabelnya di Environment Variables, dan `NEXTAUTH_URL` diisi alamat web.
 3. Di GitHub, isi Settings > Secrets and variables > Actions: `SHEET_ID`, `DRIVE_FOLDER_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`. Sinkronisasi lalu berjalan tiap jam.
 

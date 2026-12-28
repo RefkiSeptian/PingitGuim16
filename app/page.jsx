@@ -1,6 +1,6 @@
 import { cekAkses } from '../lib/auth';
 import { ambilKenangan } from '../lib/data';
-import { faseDari, hariIni } from '../lib/fase';
+import { faseDari, hariIni, waktuIni } from '../lib/fase';
 import Meja from '../components/Meja';
 
 export const dynamic = 'force-dynamic';
@@ -23,5 +23,5 @@ export default async function Halaman({ searchParams }) {
       </main>
     );
   }
-  return <Meja data={await ambilKenangan()} faseAwal={faseDari(hariIni())} />;
+  return <Meja data={await ambilKenangan()} faseAwal={faseDari(hariIni())} waktuAwal={waktuIni()} />;
 }
